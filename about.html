@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | LAVANYA Luxury</title>
+  <meta name="description" content="Learn about the heritage, mission, core values, and exceptional global artisan craftsmanship behind LAVANYA.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .about-header {
+      padding: 140px 0 60px 0;
+      background-color: var(--color-gray-ultra-light);
+      border-bottom: 1px solid var(--color-gray-light);
+      text-align: center;
+    }
+    
+    .story-hero-block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--color-gray-light);
+    }
+    
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin: 60px 0;
+    }
+    @media (max-width: 991px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .pillar-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-gray-ultra-light);
+      padding: 40px 25px;
+      text-align: center;
+      transition: var(--transition-medium);
+    }
+    .pillar-card:hover {
+      box-shadow: var(--shadow-premium);
+      transform: translateY(-5px);
+    }
+    .pillar-icon {
+      font-size: 2.2rem;
+      color: var(--color-gold);
+      margin-bottom: 20px;
+    }
+    
+    .workshop-section {
+      padding: 80px 0;
+      background-color: var(--color-white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="light-bg">
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Header Banner -->
+  <section class="about-header">
+    <div class="container">
+      <h1 style="font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 0.05em;">Our Heritage</h1>
+      <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-gray-medium);">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span style="color: var(--color-black);">About Us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Hero Block -->
+  <section class="container story-hero-block fade-in-section">
+    <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <span class="section-subtitle">Since Inception</span>
+      <h2 class="brand-font" style="font-size: 2.8rem; margin-bottom: 30px;">The Philosophy of Lavanya</h2>
+      <p style="font-size: 1.15rem; color: var(--color-black); line-height: 1.8; margin-bottom: 30px; font-style: italic; font-family: var(--font-serif);">
+        "Luxury is not in the object itself, but in the hours of dedication, the legacy of handiwork, and the preservation of timeless beauty."
+      </p>
+      <p style="margin-bottom: 20px;">
+        Lavanya arose from a desire to celebrate the finest creative expressions of the human hand. In an age of high-volume rapid manufacturing, we stand as an oasis of quiet exclusivity, focusing entirely on limited production cycles and meticulous curations that remain treasured for generations.
+      </p>
+      <p>
+        The brand connects a global community of connoisseurs with master ateliers across hemispheres. Whether weaving exquisite Banarasi metallic borders, refining Milanese gown silhouettes, cutting teardrop emerald crystals, or fabricating micro-machined parts of replica speedsters, we ensure that every single item represents an uncompromising standard of prestige.
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Pillars Section -->
+  <section class="container fade-in-section" style="padding: 80px 0 40px 0;">
+    <div class="section-header">
+      <span class="section-subtitle">Core Pillars</span>
+      <h2 class="section-title">The Lavanya Manifesto</h2>
+    </div>
+    
+    <div class="pillars-grid">
+      <!-- Pillar 1 -->
+      <div class="pillar-card">
+        <i class="fas fa-crown pillar-icon"></i>
+        <h4 style="font-size: 1.25rem; font-family: var(--font-serif); margin-bottom: 12px; text-transform: uppercase;">Artisanal Integrity</h4>
+        <p>We reject generic tooling. Every design is developed using hand-craftsmanship methods, preserving ancestral knowledge.</p>
+      </div>
+      <!-- Pillar 2 -->
+      <div class="pillar-card">
+        <i class="fas fa-gem pillar-icon"></i>
+        <h4 style="font-size: 1.25rem; font-family: var(--font-serif); margin-bottom: 12px; text-transform: uppercase;">Material Prestige</h4>
+        <p>From pure 100% long-strand cashmere to naturally saturated emerald gems, we source only the most prestigious raw materials.</p>
+      </div>
+      <!-- Pillar 3 -->
+      <div class="pillar-card">
+        <i class="fas fa-certificate pillar-icon"></i>
+        <h4 style="font-size: 1.25rem; font-family: var(--font-serif); margin-bottom: 12px; text-transform: uppercase;">Uncompromised Rarity</h4>
+        <p>All collections are produced in small, individually numbered production batches, assuring absolute owner exclusivity.</p>
+      </div>
+      <!-- Pillar 4 -->
+      <div class="pillar-card">
+        <i class="fas fa-feather-alt pillar-icon"></i>
+        <h4 style="font-size: 1.25rem; font-family: var(--font-serif); margin-bottom: 12px; text-transform: uppercase;">Aesthetic Balance</h4>
+        <p>A minimalist design language inspired by global haute houses, highlighting structured forms, generous lines, and gold accents.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshop Artisan section -->
+  <section class="workshop-section fade-in-section">
+    <div class="container" style="display: flex; gap: 60px; align-items: center; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 300px;">
+        <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=600&auto=format&fit=crop" alt="The Artisan Workshop" style="border: 1px solid var(--color-gray-light); padding: 10px; background-color: var(--color-white); width:100%; height:450px; object-fit:cover;">
+      </div>
+      <div style="flex: 1.2; min-width: 300px;">
+        <span class="section-subtitle" style="text-align: left; display: block;">Protected Legacy</span>
+        <h2 class="brand-font" style="font-size: 2.5rem; margin-bottom: 25px;">Sustaining Handiwork Heritage</h2>
+        <p style="margin-bottom: 20px; font-size: 1.05rem;">We believe true luxury is inherently sustainable. By partnering directly with master crafts houses and independent artisans, we guarantee fair high wages, excellent workspace conditions, and foster the transfer of historical skills to younger apprentice classes.</p>
+        <p style="margin-bottom: 30px;">Every single jewelry lace, marble groove, or silk thread supports families of multi-generational creators. When you wear or exhibit a Lavanya curation, you become a custodian of these protected histories.</p>
+        <a href="collections.html" class="btn-gold">Explore The Collections</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

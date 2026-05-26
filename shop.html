@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Atelier Shop | LAVANYA Luxury</title>
+  <meta name="description" content="Browse the complete catalog of LAVANYA's premium apparel, fine jewelry ornaments, handcrafted stone vases, luxury home blankets, and vintage diecast vehicles.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Shop Page Specific Styles */
+    .shop-header {
+      padding: 140px 0 60px 0;
+      background-color: var(--color-gray-ultra-light);
+      border-bottom: 1px solid var(--color-gray-light);
+      text-align: center;
+    }
+    .shop-title {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .shop-breadcrumbs {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-gray-medium);
+    }
+    .shop-breadcrumbs a:hover {
+      color: var(--color-gold);
+    }
+    
+    .shop-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 50px;
+      padding: 80px 0;
+    }
+    @media (max-width: 991px) {
+      .shop-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    
+    /* Sidebar Filters */
+    .filter-sidebar {
+      position: sticky;
+      top: 110px;
+      height: fit-content;
+    }
+    .filter-widget {
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--color-gray-light);
+      padding-bottom: 30px;
+    }
+    .filter-widget:last-child {
+      border: none;
+    }
+    .widget-title {
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: var(--color-black);
+    }
+    
+    .checkbox-list {
+      list-style: none;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--color-gray-medium);
+      transition: var(--transition-fast);
+    }
+    .checkbox-item:hover {
+      color: var(--color-black);
+    }
+    .checkbox-item input {
+      margin-right: 12px;
+      accent-color: var(--color-gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    
+    /* Horizontal Sort & Search Deck */
+    .shop-control-deck {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+      min-width: 250px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 40px 10px 15px;
+      border: 1px solid var(--color-gray-light);
+      background-color: var(--color-white);
+      transition: var(--transition-fast);
+    }
+    .search-input:focus {
+      border-color: var(--color-gold);
+    }
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-gray-medium);
+    }
+    
+    .sort-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .sort-select {
+      padding: 10px 20px;
+      border: 1px solid var(--color-gray-light);
+      background-color: var(--color-white);
+      cursor: pointer;
+    }
+    .sort-select:focus {
+      border-color: var(--color-gold);
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    @media (max-width: 1200px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="light-bg">
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shop Header Banner -->
+  <section class="shop-header">
+    <div class="container">
+      <h1 class="shop-title">The Atelier</h1>
+      <div class="shop-breadcrumbs">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Shop All</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Core Grid & Sidebar -->
+  <main class="container">
+    <div class="shop-container">
+      <!-- Sidebar Filters -->
+      <aside class="filter-sidebar">
+        <!-- Widget 1: Categories -->
+        <div class="filter-widget">
+          <h4 class="widget-title">Categories</h4>
+          <ul class="checkbox-list">
+            <li>
+              <label class="checkbox-item">
+                <input type="checkbox" value="Clothing" class="cat-filter"> Clothing
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-item">
+                <input type="checkbox" value="Jewelry" class="cat-filter"> Fine Jewelry
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-item">
+                <input type="checkbox" value="Handicrafts" class="cat-filter"> Artisan Crafts
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-item">
+                <input type="checkbox" value="Home Décor" class="cat-filter"> Home Décor
+              </label>
+            </li>
+            <li>
+              <label class="checkbox-item">
+                <input type="checkbox" value="Diecast Collectibles" class="cat-filter"> Diecast Collectibles
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Widget 2: Luxury Price Guides -->
+        <div class="filter-widget">
+          <h4 class="widget-title">Price Range</h4>
+          <ul class="checkbox-list" style="color: var(--color-gray-medium); font-size: 0.9rem;">
+            <li style="margin-bottom: 8px;"><i class="fas fa-circle" style="color:var(--color-gold); font-size:0.5rem; margin-right:8px; vertical-align:middle;"></i> Under $500</li>
+            <li style="margin-bottom: 8px;"><i class="fas fa-circle" style="color:var(--color-gold); font-size:0.5rem; margin-right:8px; vertical-align:middle;"></i> $500 - $1,500</li>
+            <li style="margin-bottom: 8px;"><i class="fas fa-circle" style="color:var(--color-gold); font-size:0.5rem; margin-right:8px; vertical-align:middle;"></i> Over $1,500</li>
+          </ul>
+        </div>
+        
+        <!-- Reset Filters Trigger -->
+        <button class="btn-gold" style="width: 100%; padding: 12px 0;" onclick="resetShopFilters()">Reset Filters</button>
+      </aside>
+
+      <!-- Main Shop Body -->
+      <section>
+        <!-- Control bar -->
+        <div class="shop-control-deck">
+          <div class="search-wrapper">
+            <input type="text" id="shop-search" class="search-input" placeholder="SEARCH THE ATELIER...">
+            <i class="fas fa-search search-icon"></i>
+          </div>
+          
+          <div class="sort-wrapper">
+            <span id="shop-results-count" style="font-size: 0.85rem; font-weight: 600; color: var(--color-gray-medium); text-transform: uppercase; letter-spacing: 0.05em;">0 items found</span>
+            
+            <select id="shop-sort" class="sort-select">
+              <option value="featured">Featured Selections</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="newest">Newest Arrivals</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid Container -->
+        <div class="products-grid" id="shop-products-grid">
+          <!-- Dynamic cards populated via shop.js -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

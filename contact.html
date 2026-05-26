@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bespoke Concierge | LAVANYA Luxury</title>
+  <meta name="description" content="Contact the LAVANYA Bespoke Concierge. Register for custom tailoring fits, private diamond evaluations, or schedule showroom visits.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .contact-header {
+      padding: 140px 0 60px 0;
+      background-color: var(--color-gray-ultra-light);
+      border-bottom: 1px solid var(--color-gray-light);
+      text-align: center;
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      padding: 80px 0;
+    }
+    @media (max-width: 991px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+    
+    .concierge-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .concierge-icon {
+      font-size: 1.4rem;
+      color: var(--color-gold);
+      margin-top: 4px;
+    }
+    
+    /* Map Placeholder Custom Graphic Styling */
+    .map-placeholder-box {
+      height: 250px;
+      background-color: var(--color-black);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .map-grid-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.15;
+      background-image: radial-gradient(var(--color-gold) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="light-bg">
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contact Header Banner -->
+  <section class="contact-header">
+    <div class="container">
+      <h1 style="font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 0.05em;">Bespoke Concierge</h1>
+      <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-gray-medium);">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span style="color: var(--color-black);">Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Grid Layout -->
+  <main class="container">
+    <div class="contact-grid">
+      
+      <!-- Left side: Support registries & Map placeholder -->
+      <section>
+        <span class="section-subtitle" style="text-align: left; display: block;">Concierge Terminal</span>
+        <h2 class="brand-font" style="font-size: 2.3rem; margin-bottom: 30px;">Direct Connections</h2>
+        <p style="margin-bottom: 40px; line-height: 1.7;">Our dedicated client advisors are ready to assist you with bespoke apparel fittings, fine diamond curations, custom collector inquiries, or shipping timelines.</p>
+        
+        <!-- Info 1 -->
+        <div class="concierge-row">
+          <i class="fas fa-map-marker-alt concierge-icon" style="width:24px;"></i>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Flagship Showroom</h4>
+            <p>Lavanya Prestige Building, Atelier Boulevard 24, London, UK</p>
+          </div>
+        </div>
+
+        <!-- Info 2 -->
+        <div class="concierge-row">
+          <i class="fas fa-envelope concierge-icon" style="width:24px;"></i>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Digital Mailbox</h4>
+            <p><a href="mailto:concierge@lavanya-luxury.com" style="color:var(--color-black); font-weight:500; text-decoration:underline;">concierge@lavanya-luxury.com</a></p>
+          </div>
+        </div>
+
+        <!-- Info 3 -->
+        <div class="concierge-row">
+          <i class="fas fa-phone-alt concierge-icon" style="width:24px;"></i>
+          <div>
+            <h4 style="font-family:var(--font-sans); font-size:0.95rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:5px;">Advisors Hotdesk</h4>
+            <p>+44 20 7946 0958 (Concierge Hour: Mon-Sat, 9AM - 6PM GMT)</p>
+          </div>
+        </div>
+        
+        <!-- WhatsApp Concierge CTA -->
+        <div style="margin-top: 35px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 12px 30px;"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size:1.1rem; vertical-align:middle;"></i> WhatsApp Live Chat</a>
+        </div>
+        
+        <!-- Dark Gold Map Graphic Placeholder -->
+        <div class="map-placeholder-box">
+          <div class="map-grid-overlay"></div>
+          <div style="z-index: 2; padding: 20px;">
+            <i class="fas fa-map-marked-alt" style="font-size: 2.2rem; color: var(--color-gold); margin-bottom: 12px; display: block;"></i>
+            <h4 style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-white); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">Showroom Location Map</h4>
+            <p style="color: #888; font-size: 0.8rem; letter-spacing: 0.05em;">GOOGLE MAP INTERACTIVE INTEGRATION PLACEHOLDER</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Inquiry Form -->
+      <section style="background-color: var(--color-white); border: 1px solid var(--color-gray-light); padding: 50px 40px; box-shadow: var(--shadow-light);">
+        <span class="section-subtitle" style="text-align: left; display: block;">Bespoke Inquiries</span>
+        <h2 class="brand-font" style="font-size: 2rem; margin-bottom: 25px;">Send a Curation Notice</h2>
+        <p style="margin-bottom: 35px; font-size: 0.9rem;">Advisors will evaluate your requirements and reach out within 24 business hours.</p>
+        
+        <form id="contact-concierge-form">
+          <div class="form-group">
+            <input type="text" id="contact-name" class="form-input" placeholder=" " required>
+            <label class="form-label">YOUR FULL NAME</label>
+          </div>
+          
+          <div class="form-group">
+            <input type="email" id="contact-email" class="form-input" placeholder=" " required>
+            <label class="form-label">YOUR EMAIL TERMINAL</label>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 35px;">
+            <span style="font-size:0.75rem; color:var(--color-gray-medium); text-transform:uppercase; letter-spacing:0.1em; display:block; margin-bottom:8px;">INQUIRY TOPIC</span>
+            <select id="contact-subject" style="width: 100%; padding: 12px; border: 1px solid var(--color-gray-light); background: transparent; cursor: pointer;">
+              <option value="apparel">Haute Couture Fittings</option>
+              <option value="jewelry">Bespoke Diamond Consultations</option>
+              <option value="antiques">Artisan Collector Sourcing</option>
+              <option value="showroom">Flagship Showroom Private Tour</option>
+              <option value="support">Concierge Order Logistics</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <textarea id="contact-message" class="form-input" placeholder=" " style="min-height: 140px; resize: none;" required></textarea>
+            <label class="form-label">INQUIRY MEMO</label>
+          </div>
+          
+          <button type="submit" class="btn-gold" style="width: 100%; margin-top: 10px; height: 50px;">Submit Curation Inquiry</button>
+        </form>
+      </section>
+      
+    </div>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  
+  <!-- Interactive Form Simulator Submission Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-concierge-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const msg = document.getElementById('contact-message').value.trim();
+
+          if (name && email && msg) {
+            // Trigger global notification toast
+            showToast(`Thank you, ${name}. Your concierge inquiry has been securely registered in our system.`, 'success');
+            
+            // Reset values
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-message').value = '';
+            // Reset floating labels
+            const inputs = form.querySelectorAll('.form-input');
+            inputs.forEach(i => i.placeholder = ' ');
+          } else {
+            showToast('Please fulfill all required fields.', 'error');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

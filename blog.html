@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Journal | LAVANYA Luxury</title>
+  <meta name="description" content="Read the LAVANYA Journal: Luxury fashion trends, care guides for fine jewelry gems, and stories of vintage diecast collectibles.">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .blog-header {
+      padding: 140px 0 60px 0;
+      background-color: var(--color-gray-ultra-light);
+      border-bottom: 1px solid var(--color-gray-light);
+      text-align: center;
+    }
+    
+    .blog-filters {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 60px 0 40px 0;
+      flex-wrap: wrap;
+    }
+    .blog-filter-btn {
+      background: none;
+      border: 1px solid var(--color-gray-light);
+      padding: 8px 20px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .blog-filter-btn.active, .blog-filter-btn:hover {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      border-color: var(--color-black);
+    }
+    
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding-bottom: 80px;
+    }
+    @media (max-width: 991px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .blog-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-gray-ultra-light);
+      overflow: hidden;
+      transition: var(--transition-medium);
+    }
+    .blog-card:hover {
+      box-shadow: var(--shadow-premium);
+      transform: translateY(-5px);
+    }
+    .blog-card-img {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+    .blog-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-slow);
+    }
+    .blog-card:hover .blog-card-img img {
+      transform: scale(1.05);
+    }
+    
+    .blog-card-content {
+      padding: 30px 25px;
+    }
+    .blog-card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-gold);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .blog-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--color-black);
+      line-height: 1.3;
+    }
+    .blog-card-excerpt {
+      font-size: 0.9rem;
+      color: var(--color-gray-medium);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .blog-card-meta {
+      font-size: 0.75rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-top: 1px solid var(--color-gray-light);
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="light-bg">
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Blog Header Banner -->
+  <section class="blog-header">
+    <div class="container">
+      <h1 style="font-size: 3.5rem; margin-bottom: 10px; letter-spacing: 0.05em;">The Journal</h1>
+      <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--color-gray-medium);">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span style="color: var(--color-black);">Journal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Journal Content -->
+  <main class="container">
+    
+    <!-- Filter Buttons Row -->
+    <div class="blog-filters">
+      <button class="blog-filter-btn active" onclick="filterJournal('all', this)">All Journals</button>
+      <button class="blog-filter-btn" onclick="filterJournal('fashion', this)">High Fashion</button>
+      <button class="blog-filter-btn" onclick="filterJournal('jewelry', this)">Fine Gems</button>
+      <button class="blog-filter-btn" onclick="filterJournal('collectibles', this)">Scale Diecast</button>
+    </div>
+
+    <!-- Articles dynamic grid -->
+    <div class="blog-grid" id="journal-grid">
+      <!-- Article 1 -->
+      <div class="blog-card" data-tag="fashion">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop" alt="The Art of Silk">
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-tag">Fashion Haute</span>
+          <h3 class="blog-card-title"><a href="#">The Art of Silk: Elevating Modern Haute Couture</a></h3>
+          <p class="blog-card-excerpt">Discover the historical lineage of mulberry double-faced satin, its drape structures, and how our Milanese ateliers preserve couture tailoring techniques.</p>
+          <div class="blog-card-meta">
+            <span>May 15, 2026</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="blog-card" data-tag="jewelry">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop" alt="Fine Jewelry Care">
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-tag">Jewelry Care</span>
+          <h3 class="blog-card-title"><a href="#">Caring for Heritage: The Ultimate Fine Jewelry Guide</a></h3>
+          <p class="blog-card-excerpt">A comprehensive masterclass on preserving solid 18K yellow gold, preventing gemstone friction, and restoring natural emerald saturation.</p>
+          <div class="blog-card-meta">
+            <span>April 28, 2026</span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="blog-card" data-tag="collectibles">
+        <div class="blog-card-img">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=600&auto=format&fit=crop" alt="Precision Diecast Engineering">
+        </div>
+        <div class="blog-card-content">
+          <span class="blog-card-tag">Diecast Collectibles</span>
+          <h3 class="blog-card-title"><a href="#">1:18 Scale Perfection: The Diecast Collectibles Phenomenon</a></h3>
+          <p class="blog-card-excerpt">Uncover the meticulous micro-chrome assembly behind heavy metal replicas, featuring functional steering and multi-layer lacquer finishes.</p>
+          <div class="blog-card-meta">
+            <span>April 10, 2026</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  
+  <!-- Interactive blog filter helper script -->
+  <script>
+    function filterJournal(tag, element) {
+      // Toggle button highlight
+      const btns = document.querySelectorAll('.blog-filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      element.classList.add('active');
+
+      const cards = document.querySelectorAll('.blog-card');
+      cards.forEach(card => {
+        const cardTag = card.getAttribute('data-tag');
+        if (tag === 'all' || cardTag === tag) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

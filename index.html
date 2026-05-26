@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVANYA | Crafted Elegance. Timeless Luxury.</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="LAVANYA is an ultra-premium luxury lifestyle brand offering exquisite haute couture fashion, fine handcrafted jewelry, artisan home décor, and premium 1:18 diecast model collectibles.">
+  <meta name="keywords" content="luxury fashion, fine jewelry, artisan crafts, diecast model cars, premium home decor, exclusive gifts">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Home Page Specific Custom Styles */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: linear-gradient(rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.6)), url('images/hero_luxury_lifestyle.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--color-white);
+      text-align: center;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      padding: 0 20px;
+    }
+    
+    .hero-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4em;
+      color: var(--color-gold);
+      margin-bottom: 20px;
+      display: block;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    .hero-title {
+      font-size: 4.8rem;
+      font-family: var(--font-serif);
+      margin-bottom: 25px;
+      letter-spacing: 0.05em;
+      font-weight: 300;
+      animation: fadeInUp 1.2s ease-out;
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+    }
+    
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--color-gray-ultra-light);
+      margin-bottom: 40px;
+      font-family: var(--font-serif);
+      letter-spacing: 0.05em;
+      animation: fadeInUp 1.4s ease-out;
+    }
+    
+    .hero-ctas {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      animation: fadeInUp 1.6s ease-out;
+    }
+    @media (max-width: 480px) {
+      .hero-ctas {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .hero-ctas .btn-gold, .hero-ctas .btn-outline {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+    @media (max-width: 991px) {
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .category-card {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--color-gray-light);
+    }
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-slow);
+    }
+    .category-card:hover img {
+      transform: scale(1.06);
+    }
+    .category-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(transparent 60%, rgba(10, 10, 10, 0.85));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 35px 25px;
+      transition: var(--transition-medium);
+    }
+    .category-card:hover .category-overlay {
+      background: linear-gradient(transparent 30%, rgba(10, 10, 10, 0.9));
+    }
+    .category-name {
+      color: var(--color-white);
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .category-explore {
+      color: var(--color-gold);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: var(--transition-medium);
+    }
+    .category-card:hover .category-explore {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Best Sellers Tabbed Slider */
+    .tab-header {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .tab-trigger {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--color-gray-medium);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding-bottom: 6px;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+    .tab-trigger.active {
+      color: var(--color-black);
+    }
+    .tab-trigger.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-gold);
+    }
+    
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+    @media (max-width: 991px) {
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Brand Narrative Segment */
+    .brand-story-section {
+      background-color: var(--color-white);
+      border-top: 1px solid var(--color-gray-light);
+      border-bottom: 1px solid var(--color-gray-light);
+      padding: 100px 0;
+    }
+    .story-container {
+      display: flex;
+      align-items: center;
+      gap: 70px;
+    }
+    @media (max-width: 991px) {
+      .story-container {
+        flex-direction: column;
+        gap: 50px;
+      }
+    }
+    .story-left {
+      flex: 1.2;
+    }
+    .story-right {
+      flex: 1;
+      position: relative;
+    }
+    .story-img-frame {
+      border: 1px solid var(--color-gold);
+      padding: 15px;
+      background: var(--color-white);
+    }
+    .story-img-frame img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+    
+    /* Testimonial Masonry */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 50px;
+    }
+    @media (max-width: 991px) {
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .testimonial-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-gray-ultra-light);
+      padding: 40px;
+      text-align: center;
+      transition: var(--transition-medium);
+    }
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-premium);
+    }
+    .testimonial-stars {
+      color: var(--color-gold);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--color-black);
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      color: var(--color-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-subtitle">Welcome to the Atelier</span>
+      <h1 class="hero-title">Crafted Elegance.<br>Timeless Luxury.</h1>
+      <p class="hero-desc">Discover heritage high fashion, bespoke fine jewelry, masterful handcrafted artisan goods, and museum-grade scale model collectibles.</p>
+      <div class="hero-ctas">
+        <a href="shop.html" class="btn-gold">Shop Collection</a>
+        <a href="about.html" class="btn-outline" style="border-color: var(--color-white); color: var(--color-white);">Explore Heritage</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section class="container fade-in-section" style="padding: 100px 0;">
+    <div class="section-header">
+      <span class="section-subtitle">Exquisite Categories</span>
+      <h2 class="section-title">The Lavanya Portfolios</h2>
+    </div>
+    
+    <div class="categories-grid">
+      <!-- Card 1 -->
+      <div class="category-card" onclick="window.location.href='shop.html'">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=600&auto=format&fit=crop" alt="High Fashion">
+        <div class="category-overlay">
+          <h3 class="category-name">High Fashion</h3>
+          <span class="category-explore">Explore Garments</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="category-card" onclick="window.location.href='shop.html'">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop" alt="Fine Jewelry">
+        <div class="category-overlay">
+          <h3 class="category-name">Fine Jewelry</h3>
+          <span class="category-explore">Explore Gems</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="category-card" onclick="window.location.href='shop.html'">
+        <img src="https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?q=80&w=600&auto=format&fit=crop" alt="Artisan Handicrafts">
+        <div class="category-overlay">
+          <h3 class="category-name">Artisan Crafts</h3>
+          <span class="category-explore">Explore Antiques</span>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="category-card" onclick="window.location.href='shop.html'">
+        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=600&auto=format&fit=crop" alt="Diecast Collectibles">
+        <div class="category-overlay">
+          <h3 class="category-name">Collectibles</h3>
+          <span class="category-explore">Explore Diecast</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story split panel -->
+  <section class="brand-story-section fade-in-section">
+    <div class="container story-container">
+      <div class="story-left">
+        <span class="section-subtitle" style="text-align: left; display: block;">Our Heritage</span>
+        <h2 class="brand-font" style="font-size: 2.8rem; margin-bottom: 30px; letter-spacing: 0.05em;">Elegance Woven Into Time</h2>
+        <p style="margin-bottom: 20px; font-size: 1.05rem;">Lavanya represents the meeting of age-old artisan craftsmanship and contemporary luxury design. Every item in our curated lists—from the silken thread of an evening gown, the hand-set diamond of a collar, the hand-inlaid stone of an alabaster vase, to the micro-chrome spoke of a scale model—is treated as an individual piece of art.</p>
+        <p style="margin-bottom: 35px;">Established on the values of absolute quality, limited production, and classic aesthetics, we collaborate with master makers, lapidaries, and model engineers globally to safeguard classical heritage and deliver unmatched exclusivity to our global circle of collectors.</p>
+        <a href="about.html" class="btn-text">Read The Story</a>
+      </div>
+      <div class="story-right">
+        <div class="story-img-frame">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600&auto=format&fit=crop" alt="Atelier Craftsmanship">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Best Sellers & New Arrivals -->
+  <section class="container fade-in-section" style="padding: 100px 0;">
+    <div class="section-header">
+      <span class="section-subtitle">Exquisite Selections</span>
+      <h2 class="section-title">The Atelier Showcase</h2>
+    </div>
+    
+    <div class="tab-header">
+      <button class="tab-trigger active" onclick="switchShowcase('best-sellers', this)">Best Sellers</button>
+      <button class="tab-trigger" onclick="switchShowcase('new-arrivals', this)">New Arrivals</button>
+    </div>
+    
+    <div class="featured-grid" id="showcase-grid">
+      <!-- Items will be populated dynamically from catalog by inline JS script -->
+    </div>
+    
+    <div style="text-align: center; margin-top: 50px;">
+      <a href="shop.html" class="btn-gold">View Entire Catalog</a>
+    </div>
+  </section>
+
+  <!-- Customer Reviews / Testimonials -->
+  <section class="fade-in-section" style="padding: 100px 0; background-color: var(--color-gray-ultra-light); border-top: 1px solid var(--color-gray-light);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">The Circle Opinions</span>
+        <h2 class="section-title">Voices of Collectors</h2>
+      </div>
+      
+      <div class="testimonial-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"The Taj Inlay Marble Vase is the crowning jewel of my library. The delicate semi-precious stone craft is of museum quality. Exceptional packing and white-glove shipping concierge."</p>
+          <span class="testimonial-author">— Lady Penelope Carter</span>
+        </div>
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"As an avid collector of 1:18 diecast models, I was astonished by the scale detail on the Rolls-Royce Phantom II. The 24K gold foil trim is masterfully crafted. Highly recommended."</p>
+          <span class="testimonial-author">— Sir Marcus Sinclair</span>
+        </div>
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-quote">"The Audrey Evening Gown is double-satin silk perfection. It cascades exquisitely and fits like an absolute glove. The hand-braided gold straps are incredibly elegant."</p>
+          <span class="testimonial-author">— Vivienne Dumont</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lifestyle Newsletter circle -->
+  <section class="container fade-in-section" style="padding: 100px 0; text-align: center;">
+    <div style="max-width: 650px; margin: 0 auto; border: 1px solid var(--color-gold-light); padding: 60px 40px; background-color: var(--color-white);">
+      <span class="section-subtitle">Join The Circle</span>
+      <h2 class="brand-font" style="font-size: 2.3rem; margin-bottom: 20px;">The Lavanya Circle</h2>
+      <p style="margin-bottom: 30px; color: var(--color-gray-medium);">Register your luxury address to receive curated lifestyle trends, private release notices, and early access to our limited-edition artisanal collections.</p>
+      
+      <form class="newsletter-form" id="brand-newsletter-form">
+        <input type="email" class="newsletter-input" style="color:var(--color-black); border-bottom-color: var(--color-gray-light);" placeholder="ENTER YOUR EMAIL CONCIERGE" required>
+        <button type="submit" class="newsletter-submit" style="color:var(--color-black);">Join</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  
+  <!-- Inline Showcase script handler -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Wait for shop.js to be fully loaded and parsed
+      setTimeout(() => {
+        switchShowcase('best-sellers');
+      }, 100);
+    });
+
+    function switchShowcase(tabType, element = null) {
+      if (element) {
+        const triggers = document.querySelectorAll('.tab-trigger');
+        triggers.forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+      }
+
+      const showcaseGrid = document.getElementById('showcase-grid');
+      if (!showcaseGrid) return;
+
+      // Select 4 matching items from database
+      let items = [];
+      if (tabType === 'best-sellers') {
+        items = PRODUCTS_CATALOG.filter(p => p.badge === 'Best Seller' || p.badge === 'Heritage' || p.badge === 'Artisanal' || p.id === 'audrey-silk-gown').slice(0, 4);
+      } else {
+        items = PRODUCTS_CATALOG.filter(p => p.badge === 'New Arrival' || p.badge === 'Exclusive' || p.badge === 'Premium Comfort' || p.id === 'heritage-emerald-earrings').slice(0, 4);
+      }
+
+      let gridHtml = '';
+      items.forEach(p => {
+        const isWish = wishlist.some(item => item.id === p.id);
+        gridHtml += `
+          <div class="product-card" data-id="${p.id}">
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+            <div class="product-actions">
+              <button class="product-action-btn ${isWish ? 'wishlisted' : ''}" onclick="event.stopPropagation(); homeToggleWishlist('${p.id}')">
+                <i class="${isWish ? 'fas' : 'far'} fa-heart"></i>
+              </button>
+              <button class="product-action-btn" onclick="event.stopPropagation(); triggerQuickView('${p.id}')">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="product-action-btn" onclick="event.stopPropagation(); homeAddToCart('${p.id}')">
+                <i class="fas fa-shopping-bag"></i>
+              </button>
+            </div>
+            <div class="product-img-container">
+              <img src="${p.image}" alt="${p.title}">
+              <div class="product-card-quickview" onclick="triggerQuickView('${p.id}')">Quick Curation</div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">${p.category}</span>
+              <h3 class="product-title"><a href="product-detail.html?id=${p.id}">${p.title}</a></h3>
+              <span class="product-price">$${p.price.toLocaleString()}</span>
+            </div>
+          </div>
+        `;
+      });
+      showcaseGrid.innerHTML = gridHtml;
+    }
+
+    // Home specific wrappers for global modules
+    function homeAddToCart(id) {
+      const product = PRODUCTS_CATALOG.find(p => p.id === id);
+      if (product) addToCart(product, 1);
+    }
+
+    function homeToggleWishlist(id) {
+      const product = PRODUCTS_CATALOG.find(p => p.id === id);
+      if (product) toggleWishlist(product);
+    }
+  </script>
+</body>
+</html>

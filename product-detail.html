@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | LAVANYA Luxury</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Global Core Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Product Detail Page Specific Styles */
+    .detail-nav-buffer {
+      height: var(--header-height);
+      background-color: var(--color-ivory);
+      border-bottom: 1px solid var(--color-gray-light);
+    }
+    
+    .breadcrumbs-bar {
+      padding: 25px 0;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--color-gray-medium);
+      border-bottom: 1px solid var(--color-gray-ultra-light);
+    }
+    .breadcrumbs-bar a:hover {
+      color: var(--color-gold);
+    }
+    
+    .detail-grid-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      padding: 60px 0;
+    }
+    @media (max-width: 991px) {
+      .detail-grid-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    
+    /* Left Gallery & Zoom */
+    .gallery-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .main-image-viewport {
+      border: 1px solid var(--color-gray-light);
+      height: 600px;
+      overflow: hidden;
+      position: relative;
+      background-color: var(--color-gray-ultra-light);
+    }
+    @media (max-width: 576px) {
+      .main-image-viewport {
+        height: 380px;
+      }
+    }
+    .main-image-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s ease, transform 0.1s ease;
+    }
+    
+    .thumbnails-strip {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+    }
+    .thumb-card {
+      width: 90px;
+      height: 90px;
+      border: 1px solid var(--color-gray-light);
+      cursor: pointer;
+      overflow: hidden;
+      background-color: var(--color-gray-ultra-light);
+      transition: var(--transition-fast);
+    }
+    .thumb-card.active, .thumb-card:hover {
+      border-color: var(--color-gold);
+      box-shadow: 0 4px 10px rgba(212,175,55,0.15);
+    }
+    .thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-fast);
+    }
+    .thumb-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    /* Specs & Review Tabs Layout */
+    .tabs-section {
+      border-top: 1px solid var(--color-gray-light);
+      margin-top: 50px;
+      padding: 80px 0;
+    }
+    .tabs-header-row {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      border-bottom: 1px solid var(--color-gray-light);
+      margin-bottom: 40px;
+    }
+    @media (max-width: 480px) {
+      .tabs-header-row {
+        gap: 20px;
+      }
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--color-gray-medium);
+      cursor: pointer;
+      padding-bottom: 15px;
+      position: relative;
+      transition: var(--transition-fast);
+    }
+    .tab-btn.active {
+      color: var(--color-black);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-gold);
+    }
+    
+    .tab-panel {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeIn 0.4s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Interactive reviews form inputs styling */
+    .star-rating-select {
+      display: flex;
+      gap: 8px;
+      color: var(--color-gold);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .star-rating-select i {
+      transition: var(--transition-fast);
+    }
+    .star-rating-select i:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="light-bg">
+    <div class="container nav-container">
+      <button class="mobile-nav-toggle nav-action-btn"><i class="fas fa-bars"></i></button>
+      
+      <a href="index.html" class="logo">LAVANYA</a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="shop.html" class="nav-action-btn" title="Search"><i class="fas fa-search"></i></a>
+        <button class="nav-action-btn trigger-wishlist" title="Wishlist">
+          <i class="far fa-heart"></i>
+          <span class="badge wishlist-badge">0</span>
+        </button>
+        <button class="nav-action-btn trigger-cart" title="Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Buffer -->
+  <div class="detail-nav-buffer"></div>
+
+  <!-- Breadcrumbs bar -->
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; <a href="shop.html">Shop</a> &nbsp;/&nbsp; <span id="detail-breadcrumb-current" style="color: var(--color-black);">AUDREY SILK GOWN</span>
+    </div>
+  </div>
+
+  <!-- Product Detail Core Console -->
+  <main class="container" id="product-detail-view">
+    <div class="detail-grid-container">
+      <!-- Left Panel: Gallery with zoom -->
+      <section class="gallery-container">
+        <div class="main-image-viewport" id="zoom-img-container">
+          <img id="detail-main-img" src="" alt="Main Showcase Image">
+        </div>
+        <div class="thumbnails-strip" id="detail-gallery-thumbs">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Right Panel: Buy console -->
+      <section style="display: flex; flex-direction: column; justify-content: center;">
+        <span id="detail-category" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--color-gold); font-weight: 600; margin-bottom: 12px; display: block;">CLOTHING</span>
+        <h1 id="detail-title" style="font-size: 3rem; font-weight: 400; letter-spacing: 0.03em; margin-bottom: 15px; line-height: 1.1;">Audrey Silk Evening Gown</h1>
+        
+        <!-- Ratings summary banner -->
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px;">
+          <div id="detail-avg-stars" style="color: var(--color-gold); font-size: 0.85rem;">
+            <!-- Stars dynamic -->
+          </div>
+          <a href="#panel-reviews" onclick="document.querySelector('[data-tab=reviews]').click();" id="detail-reviews-count" style="font-size: 0.8rem; color: var(--color-gray-medium); text-decoration: underline; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">2 Reviews</a>
+        </div>
+        
+        <span id="detail-price" style="font-size: 1.8rem; color: var(--color-black); font-weight: 600; display: block; margin-bottom: 25px;">$1,450</span>
+        
+        <p id="detail-short-desc" style="font-size: 1.05rem; margin-bottom: 35px; border-bottom: 1px solid var(--color-gray-light); padding-bottom: 30px;">A couture silhouette woven from 100% fine Italian mulberry silk, draping elegantly with a classic backless tailoring and soft gold straps.</p>
+        
+        <!-- Quantity Adjuster & Actions row -->
+        <div style="display: flex; gap: 15px; margin-bottom: 35px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; border: 1px solid var(--color-gray-light); height: 50px;">
+            <button class="qty-btn" style="border:none; width: 40px; height: 100%;" onclick="updateDetailQty(-1)"><i class="fas fa-minus"></i></button>
+            <input type="text" id="detail-qty-input" value="1" style="width: 50px; text-align: center; border: none; font-weight: 600; background:transparent;" readonly>
+            <button class="qty-btn" style="border:none; width: 40px; height: 100%;" onclick="updateDetailQty(1)"><i class="fas fa-plus"></i></button>
+          </div>
+          
+          <button class="btn-gold" style="height: 50px; flex: 1; min-width: 200px;" onclick="detailAddToCart()">Add To Shopping Bag</button>
+        </div>
+        
+        <button id="detail-wishlist-toggle" class="btn-outline" style="width: 100%; padding: 12px 0; font-size: 0.8rem; margin-bottom: 40px;" onclick="detailToggleWishlist()">
+          <i class="far fa-heart" style="margin-right: 8px;"></i> Add To Wishlist
+        </button>
+        
+        <!-- Trust badge checklist -->
+        <div style="background-color: var(--color-gray-ultra-light); border: 1px solid var(--color-gray-light); padding: 25px; font-size: 0.85rem; color: var(--color-gray-medium);">
+          <div style="display: flex; gap: 15px; margin-bottom: 12px; align-items: center;">
+            <i class="fas fa-shipping-fast" style="color:var(--color-gold); width:20px;"></i>
+            <span>Complimentary signature velvet gift box packing & global express shipping.</span>
+          </div>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <i class="fas fa-shield-alt" style="color:var(--color-gold); width:20px;"></i>
+            <span>Inherent warranty of exclusivity. Individually signed atelier inspection certificate.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Dynamic specification & review tabs panel -->
+  <section class="tabs-section">
+    <div class="container">
+      <div class="tabs-header-row">
+        <button class="tab-btn active" data-tab="desc">The Narrative</button>
+        <button class="tab-btn" data-tab="specs">Specifications</button>
+        <button class="tab-btn" data-tab="reviews">Reviews</button>
+      </div>
+
+      <!-- Description tab panel -->
+      <div class="tab-panel active" id="panel-desc">
+        <h4 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 20px; font-weight: 500;">Story of the Creation</h4>
+        <p id="detail-tab-desc" style="font-size: 1.05rem; line-height: 1.8;">
+          Embody timeless glamour in the Audrey Silk Evening Gown. Hand-tailored in Milan, this dress is fabricated from premium double-satin mulberry silk that floats with every step. Perfect for gala galas and sophisticated soirées, it exhibits a subtle cowl neckline, delicate hand-braided gold thread shoulder straps, and a sweeping puddle train. A true luxury garment that highlights classic beauty.
+        </p>
+      </div>
+
+      <!-- Specs tab panel -->
+      <div class="tab-panel" id="panel-specs">
+        <h4 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 20px; font-weight: 500;">Atelier Specification List</h4>
+        <div id="detail-tab-specs">
+          <!-- Populated dynamically via JS specs table -->
+        </div>
+      </div>
+
+      <!-- Reviews tab panel -->
+      <div class="tab-panel" id="panel-reviews">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px;">
+          <!-- Left side: List -->
+          <div>
+            <h4 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 25px; font-weight: 500;">Customer Journals</h4>
+            <div id="reviews-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+          
+          <!-- Right side: New Form submission -->
+          <div style="background-color: var(--color-white); border: 1px solid var(--color-gray-light); padding: 40px;">
+            <h4 style="font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 10px; font-weight: 500;">Write a Journal Entry</h4>
+            <p style="margin-bottom: 25px; font-size: 0.9rem;">Share your evaluation of this collection's craftsmanship.</p>
+            
+            <form id="review-submit-form">
+              <div class="form-group">
+                <span style="font-size: 0.85rem; color: var(--color-gray-medium); display: block; margin-bottom: 8px;">CURATORIAL RATING</span>
+                <div class="star-rating-select">
+                  <i class="fas fa-star" data-value="1"></i>
+                  <i class="fas fa-star" data-value="2"></i>
+                  <i class="fas fa-star" data-value="3"></i>
+                  <i class="fas fa-star" data-value="4"></i>
+                  <i class="fas fa-star" data-value="5"></i>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <input type="text" id="review-author" class="form-input" placeholder=" " required>
+                <label class="form-label">YOUR FULL NAME</label>
+              </div>
+              
+              <div class="form-group">
+                <textarea id="review-content" class="form-input" placeholder=" " style="min-height: 120px; resize: none;" required></textarea>
+                <label class="form-label">YOUR JOURNAL REVIEW</label>
+              </div>
+              
+              <button type="submit" class="btn-gold" style="width: 100%; margin-top: 10px;">Post Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products Section Grid -->
+  <section style="border-top: 1px solid var(--color-gray-light); padding: 80px 0;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 50px;">
+        <span class="section-subtitle">Atelier Recommendations</span>
+        <h2 class="section-title" style="font-size: 2.2rem;">Related Masterpieces</h2>
+      </div>
+      
+      <div class="products-grid" id="related-products-grid" style="grid-template-columns: repeat(3, 1fr);">
+        <!-- Dynamic entries -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo">LAVANYA</div>
+        <p>A global curator of high-end fashion garments, jewelry ornaments, artisan stonecrafts, and high-fidelity collectible models.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>The Brand</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="contact.html">Bespoke Concierge</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Client Services</h4>
+        <ul class="footer-links">
+          <li><a href="contact.html">Bespoke Fitting</a></li>
+          <li><a href="contact.html">Worldwide Shipping</a></li>
+          <li><a href="contact.html">Returns & Care</a></li>
+          <li><a href="contact.html">Gift Consultation</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Sign up to receive our seasonal lookbooks and private collection releases.</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="EMAIL ADDRESS" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </form>
+        
+        <div style="margin-top: 25px;">
+          <a href="https://wa.me/1234567890" target="_blank" class="btn-gold" style="padding: 10px 20px; font-size: 0.75rem; border-color: rgba(212,175,55,0.4);"><i class="fab fa-whatsapp" style="margin-right: 8px; font-size: 0.95rem;"></i> WhatsApp Concierge</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 LAVANYA Luxury Lifestyle brand. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Exclusivity</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/product-detail.js"></script>
+</body>
+</html>
